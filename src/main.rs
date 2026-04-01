@@ -47,11 +47,23 @@ fn run_node(args: &[String]) {
     }
 
     let peers: Vec<(String, String)> = peer_addrs.into_iter().zip(peer_pubkeys).collect();
+
+    // determine if this is a restart
+    let joining_running_session = reconnect_timeout_s.is_some();
+
     let rt = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()
         .unwrap();
-    rt.block_on(node::run(&bind, &secret, &label, reconnect_timeout_s, peers));
+
+    rt.block_on(node::run(
+        &bind,
+        &secret,
+        &label,
+        reconnect_timeout_s,
+        peers,
+        joining_running_session,
+    ));
 }
 
 fn spawn_node(

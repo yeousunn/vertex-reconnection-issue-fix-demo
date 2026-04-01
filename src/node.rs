@@ -10,6 +10,7 @@ pub async fn run(
     label: &str,
     reconnect_timeout_s: Option<u64>,
     peers_info: Vec<(String, String)>,
+    joining_running_session: bool
 ) {
     let key: KeySecret = secret.parse().unwrap();
 
@@ -40,7 +41,7 @@ pub async fn run(
     options.set_enable_state_sharing(true);
     options.set_epoch_states_to_cache(10);
 
-    let engine = Rc::new(Engine::start(&context, socket, options, &key, peers).unwrap());
+    let engine = Rc::new(Engine::start(&context, socket, options, &key, peers, joining_running_session).unwrap());
     println!("Engine started");
 
     let mut sync_count = 0u64;

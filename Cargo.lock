@@ -217,8 +217,8 @@ dependencies = [
 
 [[package]]
 name = "tashi-vertex"
-version = "0.12.0"
-source = "git+https://github.com/tashigit/tashi-vertex-rs.git#3429080d35dc5656b79aa475dea1033d8b37db27"
+version = "0.13.0"
+source = "git+https://github.com/tashigit/tashi-vertex-rs.git#33ecba9aedce422caf628c4733f38953a92a9ab2"
 dependencies = [
  "anyhow",
  "cmake",
